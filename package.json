@@ -6,7 +6,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"lint": "echo 'complete lint & prettier'",
-		"test": "echo 'complete test'",
+		"test": "echo 'test failed' >&2; exit 1",
 		"prepare": "husky"
 	},
 	"dependencies": {
