@@ -28,6 +28,35 @@ img:hover {
 	box-shadow: 0 25px 50px -12px #673ab888;
 }
 
+.bookmarks {
+	margin-top: 3rem;
+	text-align: left;
+}
+
+.bookmarks form {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.bookmarks input {
+	flex: auto;
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	border: 1px solid #ccc;
+}
+
+.bookmarks ul {
+	list-style: none;
+	padding: 0;
+}
+
+.bookmarks li {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.5rem 0;
+}
+
 @media (max-width: 639px) {
 	.home section {
 		margin-top: 5rem;
@@ -43,5 +72,10 @@ img:hover {
 	}
 	.resource:hover {
 		border: 1px solid #bbb;
+	}
+	.bookmarks input {
+		color: #ccc;
+		background-color: #161616;
+		border: 1px solid #444;
 	}
 }
