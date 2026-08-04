@@ -17,6 +17,7 @@ jobs:
       contents: read
       pull-requests: write   # 리뷰 코멘트 작성용
       issues: write
+      id-token: write
 
     steps:
       - uses: actions/checkout@v4
