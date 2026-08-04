@@ -28,6 +28,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          prompt: /review Review this PR
+          prompt: /review ${{ github.event.pull_request.number }} 리뷰 결과를 PR 코멘트로 남겨줘
           claude_args: |
             --max-turns 8
+            --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*)"
