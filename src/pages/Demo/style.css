@@ -1,0 +1,101 @@
+.demo {
+	max-width: 640px;
+	margin: 0 auto;
+	text-align: left;
+}
+
+.demo section {
+	margin-bottom: 2.5rem;
+}
+
+.demo h2 {
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	opacity: 0.6;
+}
+
+.user-card {
+	display: flex;
+	gap: 1rem;
+	padding: 1rem;
+	border: 1px solid #dcdcdc;
+	border-radius: 8px;
+}
+
+.user-card-body {
+	flex: 1;
+}
+
+.user-card h3 {
+	margin: 0 0 0.25rem;
+}
+
+.badge {
+	margin-left: 0.5rem;
+	padding: 0.1rem 0.4rem;
+	font-size: 0.7rem;
+	border-radius: 4px;
+	background: #673ab8;
+	color: #fff;
+}
+
+.tag-list {
+	display: flex;
+	gap: 0.4rem;
+	list-style: none;
+	padding: 0;
+}
+
+.tag {
+	padding: 0.1rem 0.5rem;
+	font-size: 0.8rem;
+	border-radius: 999px;
+	background: #eee;
+}
+
+.like {
+	cursor: pointer;
+	user-select: none;
+	align-self: center;
+}
+
+.search-box input,
+.todo-input input {
+	width: 100%;
+	padding: 0.5rem;
+	border: 1px solid #dcdcdc;
+	border-radius: 6px;
+}
+
+.search-box .results,
+.todo-list ul {
+	list-style: none;
+	padding: 0;
+}
+
+.todo-input {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.todo-list li {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.35rem 0;
+}
+
+.todo-list li.done label {
+	text-decoration: line-through;
+	opacity: 0.5;
+}
+
+.remove {
+	cursor: pointer;
+	opacity: 0.5;
+}
+
+.hint {
+	font-size: 0.85rem;
+	opacity: 0.6;
+}
