@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'preact/hooks';
+import { averageScore, formatCurrency, formatDay, getPage, initials, sortByName, truncate } from '../../utils/format';
+import { useUsers } from './useUsers';
 
 let cachedUsers = [];
 
@@ -10,6 +12,8 @@ export function Dashboard() {
 	const [uptime, setUptime] = useState(0);
 	const [loading, setLoading] = useState(false);
 	const [draft, setDraft] = useState(localStorage.getItem('dashboard-draft') || '');
+
+	const { users: remoteUsers, error, nextPage } = useUsers({ role: 'viewer' });
 
 	useEffect(() => {
 		setLoading(true);
@@ -67,6 +71,20 @@ export function Dashboard() {
 			<p>
 				uptime {uptime}s / score {scoreTotal}
 			</p>
+
+			<p>
+				avg {averageScore(filtered)} / billed {formatCurrency(filtered.length * 9.99)} / since{' '}
+				{formatDay('2026-01-01T00:00:00Z')}
+			</p>
+
+			<div>
+				{getPage(sortByName(remoteUsers), 0, 5).map(u => (
+					<span key={u.name} title={truncate(u.bio, 20)}>
+						{initials(u.name)}
+					</span>
+				))}
+				<button onClick={nextPage}>next</button>
+			</div>
 
 			{loading ? (
 				<p>loading...</p>
