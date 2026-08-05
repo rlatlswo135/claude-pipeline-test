@@ -23,6 +23,7 @@ export function UserCard({ name, tags }: UserCardProps) {
 					</li>
 				))}
 			</ul>
+			<p class="user-card__hint">태그를 눌러 필터링하세요</p>
 		</div>
 	);
 }

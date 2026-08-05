@@ -1,6 +1,8 @@
 import preactLogo from '../../assets/preact.svg';
 import { BookmarkList } from '../../components/BookmarkList.jsx';
 import { UserCard } from '../../components/UserCard.jsx';
+import { TagFilter } from '../../components/TagFilter.jsx';
+import { HeaderBadge } from '../../components/header-badge.jsx';
 import './style.css';
 
 export function Home() {
@@ -29,6 +31,8 @@ export function Home() {
 			</section>
 			<BookmarkList />
 			<UserCard name="c2kim" tags={['Preact', 'Vite', 'CI', 'Review']} />
+			<TagFilter tags={['Preact', 'Vite', 'CI']} onChange={tags => console.log(tags)} />
+			<HeaderBadge count={128} />
 		</div>
 	);
 }
