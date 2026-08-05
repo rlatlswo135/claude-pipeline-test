@@ -2,7 +2,7 @@ name: CI + Claude Review
 
 on:
   pull_request:
-    types: [opened, labeled, ready_for_review, synchronize]
+    types: [labeled, ready_for_review, synchronize]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -10,7 +10,12 @@ concurrency:
 
 jobs:
   review:
-    if: github.event.pull_request.draft == false && (github.event.action != 'labeled' || github.event.label.name == 'ai-review')
+    # ai-review 라벨이 붙어 있는 PR 만 리뷰한다.
+    # labeled 일 때는 방금 붙은 라벨이 ai-review 인지도 확인 — 다른 라벨 추가로 재리뷰가 돌지 않게.
+    if: >
+      github.event.pull_request.draft == false &&
+      contains(github.event.pull_request.labels.*.name, 'ai-review') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ai-review')
     runs-on: ubuntu-latest
 
     permissions:
@@ -30,6 +35,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Bash 안의 gh CLI 인증용
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true # 노이즈 테스트 중. 로그가 공개되므로 검증 끝나면 제거
           prompt: |
             /review ${{ github.event.pull_request.number }}
           claude_args: |
