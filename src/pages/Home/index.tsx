@@ -1,5 +1,6 @@
 import preactLogo from '../../assets/preact.svg';
 import { BookmarkList } from '../../components/BookmarkList.jsx';
+import { UserCard } from '../../components/UserCard.jsx';
 import './style.css';
 
 export function Home() {
@@ -27,6 +28,7 @@ export function Home() {
 				/>
 			</section>
 			<BookmarkList />
+			<UserCard name="c2kim" tags={['Preact', 'Vite', 'CI', 'Review']} />
 		</div>
 	);
 }
