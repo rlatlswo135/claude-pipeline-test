@@ -1,0 +1,39 @@
+{
+	"bookmarks": [
+		{
+			"id": "seed-preact-tutorial",
+			"url": "https://preactjs.com/tutorial",
+			"title": "Preact Interactive Tutorial",
+			"tags": ["preact", "learning"],
+			"createdAt": "2026-07-01T09:00:00.000Z"
+		},
+		{
+			"id": "seed-preact-differences",
+			"url": "https://preactjs.com/guide/v10/differences-to-react",
+			"title": "Differences to React",
+			"tags": ["preact", "react"],
+			"createdAt": "2026-07-03T09:00:00.000Z"
+		},
+		{
+			"id": "seed-vite-docs",
+			"url": "https://vitejs.dev",
+			"title": "Vite Documentation",
+			"tags": ["vite", "build"],
+			"createdAt": "2026-07-08T09:00:00.000Z"
+		},
+		{
+			"id": "seed-vite-ssr",
+			"url": "https://vitejs.dev/guide/ssr",
+			"title": "Vite Server-Side Rendering",
+			"tags": ["vite", "ssr"],
+			"createdAt": "2026-07-15T09:00:00.000Z"
+		},
+		{
+			"id": "seed-gh-stack",
+			"url": "https://github.blog/engineering/turn-one-giant-ai-generated-pull-request-to-a-reviewable-stack/",
+			"title": "Turn one giant PR into a reviewable stack",
+			"tags": ["review", "workflow"],
+			"createdAt": "2026-07-22T09:00:00.000Z"
+		}
+	]
+}
