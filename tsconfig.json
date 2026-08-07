@@ -11,10 +11,13 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "preact",
 		"skipLibCheck": true,
+		"types": ["vite/client"],
 		"paths": {
 			"react": ["./node_modules/preact/compat/"],
 			"react-dom": ["./node_modules/preact/compat/"]
 		}
 	},
-	"include": ["node_modules/vite/client.d.ts", "**/*"]
+	"include": ["**/*"],
+	// dist 는 빌드 산출물, server 는 Node 런타임 코드(@types/node 미설치)라 검사 대상에서 제외한다.
+	"exclude": ["node_modules", "dist", "server"]
 }
