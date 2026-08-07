@@ -28,9 +28,63 @@ img:hover {
 	box-shadow: 0 25px 50px -12px #673ab888;
 }
 
-.bookmarks {
+.bookmarks-panel {
 	margin-top: 3rem;
 	text-align: left;
+}
+
+.bookmarks__search {
+	width: 100%;
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	border: 1px solid #ccc;
+}
+
+.tag-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.tag-filter__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	border: 1px solid #ccc;
+	background-color: transparent;
+	cursor: pointer;
+}
+
+.tag-filter__tag.is-active {
+	border-color: #673ab8;
+	background-color: #673ab822;
+}
+
+.tag-filter__count {
+	opacity: 0.6;
+	font-size: 0.8em;
+}
+
+.bookmarks {
+	margin-top: 1.5rem;
+	text-align: left;
+}
+
+.bookmarks__status {
+	opacity: 0.6;
+}
+
+.bookmarks__error {
+	color: #c0392b;
+}
+
+.bookmarks__tags {
+	flex: auto;
+	opacity: 0.6;
+	font-size: 0.85em;
 }
 
 .bookmarks form {
@@ -73,9 +127,21 @@ img:hover {
 	.resource:hover {
 		border: 1px solid #bbb;
 	}
-	.bookmarks input {
+	.bookmarks input,
+	.bookmarks__search {
 		color: #ccc;
 		background-color: #161616;
 		border: 1px solid #444;
+	}
+	.tag-filter__tag {
+		color: #ccc;
+		border-color: #444;
+	}
+	.tag-filter__tag.is-active {
+		border-color: #a48ad4;
+		background-color: #673ab844;
+	}
+	.bookmarks__error {
+		color: #ff7675;
 	}
 }
